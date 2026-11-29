@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrast Cop</title>
+  <meta name="description" content="Drop a screenshot, find all failing WCAG contrast pairs instantly.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Contrast <span>Cop</span></h1>
+    <p>Drop a screenshot. Find every failing WCAG contrast pair. Get fix suggestions that preserve your palette.</p>
+  </header>
+
+  <div class="container">
+    <div id="drop-zone">
+      <div class="drop-icon">📸</div>
+      <div class="drop-text">
+        <strong>Drop a screenshot here</strong><br>
+        or paste from clipboard (Ctrl+V)
+      </div>
+      <div class="drop-actions">
+        <button class="btn btn-primary" id="browse-btn">Browse Files</button>
+      </div>
+      <div class="drop-hint">PNG, JPG, or any image format</div>
+      <div class="examples">
+        <button class="example-btn" data-example="good">Try: Good UI</button>
+        <button class="example-btn" data-example="bad">Try: Bad UI</button>
+      </div>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+
+    <div id="results">
+      <div class="toolbar">
+        <button class="btn btn-sm" id="standard-toggle" aria-label="Current standard: WCAG AA. Click to toggle.">WCAG AA</button>
+        <button class="btn btn-sm" id="export-btn">Export Report</button>
+        <button class="btn btn-sm" id="new-scan-btn">New Scan</button>
+      </div>
+
+      <div id="summary"></div>
+
+      <div id="spinner">
+        <div class="spinner-ring"></div>
+        <span>Analyzing color pairs…</span>
+      </div>
+
+      <div id="image-container">
+        <canvas id="original-canvas"></canvas>
+        <canvas id="overlay-canvas"></canvas>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Foreground</th>
+              <th>Background</th>
+              <th>Preview</th>
+              <th>Ratio</th>
+              <th>Result</th>
+              <th>Fix Suggestion</th>
+            </tr>
+          </thead>
+          <tbody id="pairs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/Noontech-ops/contrast-cop">contrast-cop</a> — WCAG contrast checker for screenshots
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
